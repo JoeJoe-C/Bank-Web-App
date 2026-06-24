@@ -1,0 +1,68 @@
+extends ../bank-layout
+
+block title 
+    | Do a Transaction
+
+block pageContent
+    .container
+        .row.mb-3
+            h2.text-center Do a Transaction
+        .row.mb-3
+            form.container(
+                action='/dashboard/transactions/create',
+                method='post'
+            )
+                .row.text-start.mb-3 
+                    label.form-label(
+                        for='srcId'
+                    )
+                        | From Account
+                    input.form-control(
+                        type='text',
+                        id='srcId',
+                        name='srcId'
+                    )
+                .row.text-start.mb-3
+                    label.form-label(
+                        for='destId'
+                    )
+                        | To Account
+                    input.form-control(
+                        type='text',
+                        id='destId',
+                        name='destId'
+                    )
+                .row.text-start.mb-3
+                    label.form-label(
+                        for='amount'
+                    )
+                        | Amount Sending
+                    input.form-control(
+                        type='number',
+                        step='0.01'
+                        id='amount',
+                        name='amount'
+                    )
+                .row.text-start.mb-3
+                    label.form-label(
+                        for='description'
+                    )
+                        | Transaction Description
+                    input.form-control(
+                        type='text',
+                        id='description',
+                        name='description'
+                    )
+                .row.mb-3
+                    button.btn.btn-primary(type='submit')
+                        | Do Transaction
+
+        if error 
+            .row.mt-3 
+                div(role='alert').alert.alert-danger.alert-dismissible.fade.show: strong= error
+                    button(type='button', data-bs-dismiss='alert', aria-label='Close').btn-close
+        if success 
+            .row.mt-3
+                div(role='alert').alert.alert-success.alert-dismissible.fade.show: strong= success
+                    button(type='button', data-bs-dismiss='alert', aria-label='Close').btn-close
+

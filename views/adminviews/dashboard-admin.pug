@@ -1,0 +1,19 @@
+extends ../admin-layout
+
+block title
+    | Admin Dashboard
+
+block pageContent
+    if (user && user.customerId)
+        h1= `Welcome ${user.customerId}!`   
+    else
+        h1 Welcome, Admin!
+    p In the admin interface you can do the following
+    .list-group
+        a.list-group-item.list-group-item-action(href='/admin/accounts') View all Accounts 
+        a.list-group-item.list-group-item-action(href='/admin/transactions') View all Transactions 
+        a.list-group-item.list-group-item-action(href='/admin/users') View all Users 
+        a.list-group-item.list-group-item-action(href='/admin/users') Activate a User
+        a.list-group-item.list-group-item-action(href='/admin/users') Deactivate a User 
+        a.list-group-item.list-group-item-action(href='/admin/accounts') Activate a Account
+        a.list-group-item.list-group-item-action(href='/admin/accounts') Deactivate a Account

@@ -1,0 +1,60 @@
+extends ../admin-layout
+
+block title
+    | View All Transactions
+
+block pageContent
+    .container
+        h2 View All Transactions In the System
+        form.mb-3(role='search')
+            .form-group
+                label.form-label(for="description") Transaction Description
+                .input-group
+                    input#description.form-control(type='search', aria-label='Search', name='description')
+                    button.btn.btn-outline-secondary.dropdown-toggle(type='button', data-bs-toggle='collapse', data-bs-target='#formCollapse', aria-expanded='false', aria-controls='formCollapse')
+                    button.btn.btn-outline-primary(type='submit') Search
+            #formCollapse.collapse
+                .form-group
+                    label.form-label(for="from") From Account
+                    input#accountId.form-control(type='search', name='to')
+                .form-group
+                    label.form-label(for="to") To Account
+                    input#startDate.form-control(type='text', name='from')
+                .form-group
+                    label.form-label(for='createdBy') Transaction Date
+                    input#endDate.form-control(type='date', name='createdAt')
+                .form-group
+                    label.form-label(for="amount") Transaction Amount
+                    input#transactionAmount.form-control(type='number', step='0.01', name='amount')
+        if (transactions && transactions.length > 0)
+            .table-responsive
+                table.table
+                    thead
+                        th(scope: 'col') Id
+                        th(scope: 'col') To Account
+                        th(scope: 'col') From Account 
+                        th(scope: 'col') Created At
+                        th(scope: 'col') Amount
+                        th(scope: 'col') Description
+                    tbdody
+                        for transaction in transactions
+                            tr 
+                                th(scope: 'row')= transaction._id
+                                td= transaction.to
+                                td= transaction.from
+                                td= transaction.createdAt
+                                td= transaction.amount
+                                td= transaction.description
+        else 
+            p There are no accounts in the system
+
+        if error 
+            .container.text-center
+                .row.mt-3 
+                    div(role='alert').alert.alert-danger.alert-dismissible.fade.show: strong= error
+                        button(type='button', data-bs-dismiss='alert', aria-label='Close').btn-close
+        if success 
+            .container.text-center
+                .row.mt-3
+                    div(role='alert').alert.alert-success.alert-dismissible.fade.show: strong= success
+                        button(type='button', data-bs-dismiss='alert', aria-label='Close').btn-close

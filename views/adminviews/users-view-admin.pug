@@ -1,0 +1,52 @@
+extends ../admin-layout
+
+block title
+    | View All Users
+
+block pageContent
+    .container
+        h2 View All Users In the System
+        if (users && users.length > 0)
+            form(
+                method='post'
+            )
+                button.btn.btn-outline-secondary(type='submit', formaction='/admin/users/deactivate') Deactivate
+                button.btn.btn-outline-secondary(type='submit', formaction='/admin/users/activate') Activate
+                .table-responsive
+                    table.table
+                        thead 
+                            th(scope: 'col') Selected?
+                            th(scope: 'col') Id
+                            th(scope: 'col') Customer Id
+                            th(scope: 'col') Is Admin
+                            th(scope: 'col') Full Name
+                            th(scope: 'col') Phone Number
+                            th(scope: 'col') Email Address
+                            th(scope: 'col') Status
+                        for user in users
+                            tr 
+                                td 
+                                    input.form-check-input(type='checkbox', name='selectedIds', value=`${user._id}`)
+                                th(scope: 'row')= user._id 
+                                td=user.customerId
+                                td=user.isAdmin
+                                td=user.fullName
+                                td=user.phoneNumber
+                                td=user.email
+                                td=user.status
+            
+
+            
+        else
+            p There are no Users in the system
+        
+        if error 
+            .container.text-center
+                .row.mt-3 
+                    div(role='alert').alert.alert-danger.alert-dismissible.fade.show: strong= error
+                        button(type='button', data-bs-dismiss='alert', aria-label='Close').btn-close
+        if success 
+            .container.text-center
+                .row.mt-3
+                    div(role='alert').alert.alert-success.alert-dismissible.fade.show: strong= success
+                        button(type='button', data-bs-dismiss='alert', aria-label='Close').btn-close

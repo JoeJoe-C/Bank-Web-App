@@ -1,0 +1,42 @@
+extends ./layout.pug
+
+block content
+    .d-flex.vh-100
+        .flex-shrink-0.p-3.bg-white(style='width: 280px;')
+            ul.list-unstyled.pl-0
+                li.mb-1
+                    button.btn.btn-toggle.align-items-center.rounded.collapsed(data-bs-toggle='collapse' data-bs-target='#dashboard-collapse' aria-expanded='false')
+                        span.text-primary-emphasis.fw-semibold Dashboard
+                    #dashboard-collapse.collapse
+                        ul.btn-toggle-nav.list-unstyled.pl-0.fw-normal.pb-1.small
+                            li
+                                a.btn.link-body-emphasis.d-inline-flex.text-decoration-none.rounded(href='/dashboard') Overview
+                li.mb-1
+                    button.btn.btn-toggle.align-items-center.rounded.collapsed(data-bs-toggle='collapse' data-bs-target='#account-collapse' aria-expanded='false')
+                        span.text-primary-emphasis.fw-semibold Account
+                    #account-collapse.collapse
+                        ul.btn-toggle-nav.list-unstyled.fw-normal.pb-1.small.ps-0
+                            li
+                                a.btn.link-dark.rounded(href='/dashboard/accounts') View All Accounts
+                            li
+                                a.btn.link-dark.rounded(href='/dashboard/accounts/create') Open an Account
+                            li
+                                a.btn.link-dark.rounded(href='/dashboard/accounts/close') Close an Account
+                            li
+                                a.btn.link-dark.rounded(href='/dashboard/transactions/create') Perform a Transaction
+                li.mb-1
+                    button.btn.btn-toggle.align-items-center.rounded.collapsed(data-bs-toggle='collapse' data-bs-target='#profile-collapse' aria-expanded='false')
+                        span.text-primary-emphasis.fw-semibold Profile
+                    #profile-collapse.collapse
+                        ul.btn-toggle-nav.list-unstyled.pl-0.fw-normal.pb-1.small
+                            li
+                                a.btn.link-body-emphasis.d-inline-flex.text-decoration-none.rounded(href='/dashboard/profile') Update Your Profile
+                li.mb-1
+                    button.btn.btn-toggle.align-items-center.rounded.collapsed(data-bs-toggle='collapse' data-bs-target='#transaction-collapse' aria-expanded='false')
+                        span.text-primary-emphasis.fw-semibold Transactions
+                    #transaction-collapse.collapse
+                        ul.btn-toggle-nav.list-unstyled.pl-0.fw-normal.pb-1.small
+                            li
+                                a.btn.link-body-emphasis.d-inline-flex.text-decoration-none.rounded(href='/dashboard/transactions') View All Your Transactions
+        .content.flex-grow-1.p-3.overflow-auto
+            block pageContent

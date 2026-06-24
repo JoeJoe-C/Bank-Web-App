@@ -1,0 +1,19 @@
+extends ../bank-layout
+
+block title 
+    | Dashboard
+
+block pageContent
+    .container
+        .h2.text-center= `Welcome, ${user.customerId}`
+        p In the user interface you can do the following: 
+        .list-group 
+            a.list-group-item.list-group-item-action(href='/dashboard/accounts') View all your accounts
+            a.list-group-item.list-group-item-action(href='/dashboard/transactions') View all your transactions
+            a.list-group-item.list-group-item-action(href='/dashboard/accounts') View your individual account transactions
+            a.list-group-item.list-group-item-action(href='/dashboard/transactions/create') Make a transaction
+            a.list-group-item.list-group-item-action(href='/dashboard/accounts/create') Open An Account
+            a.list-group-item.list-group-item-action(href='/dashboard/accounts/close') Close An Account
+            a.list-group-item.list-group-item-action(href='/dashboard/profile') View Your Profile and Make Updates
+
+

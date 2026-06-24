@@ -1,0 +1,48 @@
+extends ../bank-layout
+
+block title
+    | Close an Account
+
+block pageContent
+    .container
+        .row.mb-3
+            h2.text-center Close an Account With Just a Click
+        .row.mb-3
+            if accounts && accounts.length > 0
+                .table-responsive
+                    table.table
+                        thead
+                            th(scope: 'col') Id
+                            th(scope: 'col') Type
+                            th(scope: 'col') Balance
+                            th(scope: 'col') Created At
+                            th(scope: 'col') Close?
+                        tbody
+                            for account in accounts
+                                tr
+                                    th(scope: 'row')= account._id
+                                    td=account.accountType 
+                                    td=account.balance
+                                    td=account.createdAt
+                                    td
+                                        form(
+
+                                            action=`/dashboard/accounts/close/${account._id}`
+                                            method='POST'
+                                        )
+                                            button.btn.btn-primary(
+                                                type='submit'
+                                            )
+                                                | Close Account
+            else 
+                p.text-center You don't have any active accounts
+        if error 
+            .row.mt-3 
+                div(role='alert').alert.alert-danger.alert-dismissible.fade.show: strong= error
+                    button(type='button', data-bs-dismiss='alert', aria-label='Close').btn-close
+        if success 
+            .row.mt-3
+                div(role='alert').alert.alert-success.alert-dismissible.fade.show: strong= success
+                    button(type='button', data-bs-dismiss='alert', aria-label='Close').btn-close
+
+

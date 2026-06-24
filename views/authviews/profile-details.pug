@@ -1,0 +1,65 @@
+extends ../bank-layout
+
+block title 
+    | Profile
+
+block pageContent
+    .container.text-center
+        h2.mb-3 Update Your Profile
+        form(action='/dashboard/profile', method='post')
+            div.text-start.mb-3
+                label(
+                    class='form-label',
+                    for='fullName'
+                )
+                    | Full Name
+                input(
+                    class='form-control',
+                    type='text',
+                    id='fullName',
+                    name="fullName",
+                    value=user.fullName ? user.fullName : ''
+                )
+            div.text-start.mb-3
+                label(
+                    class='form-label',
+                    for='phoneNumber',
+                )
+                    | Phone number
+                input(
+                    class='form-control',
+                    type='tel',
+                    id='phoneNumber',
+                    name='phoneNumber'
+                    value=user.phoneNumber ? user.phoneNumber : ''
+                )
+            div.text-start.mb-3
+                label(
+                    class='form-label',
+                    for='email',
+                )
+                    | Email Address
+                input(
+                    class='form-control',
+                    type='email',
+                    id='email',
+                    name='email'
+                    value=user.email ? user.email : ''
+                )
+            div.col.text-start
+                button(
+                    class='btn btn-primary mr-3',
+                    type='submit'
+                )
+                    | Update Profile
+    
+        if error 
+            .row.mt-3 
+                div(role='alert').alert.alert-danger.alert-dismissible.fade.show: strong Could not update your profile: #{error}
+                    button(type='button', data-bs-dismiss='alert', aria-label='Close').btn-close
+        if success 
+            .row.mt-3
+                div(role='alert').alert.alert-success.alert-dismissible.fade.show: strong Profile was updated #{success}
+                    button(type='button', data-bs-dismiss='alert', aria-label='Close').btn-close
+
+

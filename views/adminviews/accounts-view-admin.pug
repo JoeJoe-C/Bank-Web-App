@@ -1,0 +1,49 @@
+extends ../admin-layout
+
+block title
+    | View All Accounts
+
+block pageContent
+    .container
+        h2 View All Accounts In the System
+        if (accounts && accounts.length > 0) 
+            form(
+                method='post'
+            )
+                button.btn.btn-outline-secondary(type='submit', formaction='/admin/accounts/deactivate') Deactivate
+                button.btn.btn-outline-secondary(type='submit', formaction='/admin/accounts/activate') Activate
+                .table-responsive
+                    table.table
+                        thead
+                            th(scope: 'col') Selected?
+                            th(scope: 'col') Id
+                            th(scope: 'col') Account Type
+                            th(scope: 'col') Status 
+                            th(scope: 'col') Balance
+                            th(scope: 'col') Owned By
+                            th(scope: 'col') Created At
+                        tbdody
+                            for account in accounts
+                                tr 
+                                    td
+                                        input.form-check-input(type='checkbox', name='selectedIds', value=`${account._id}`)
+                                    th(scope: 'row')= account._id
+                                    td= account.accountType
+                                    td= account.status
+                                    td= account.balance
+                                    td= account.createdBy
+                                    td= account.createdAt
+        else 
+            p There are no accounts in the system
+        
+
+        if error 
+            .container.text-center
+                .row.mt-3 
+                    div(role='alert').alert.alert-danger.alert-dismissible.fade.show: strong= error
+                        button(type='button', data-bs-dismiss='alert', aria-label='Close').btn-close
+        if success 
+            .container.text-center
+                .row.mt-3
+                    div(role='alert').alert.alert-success.alert-dismissible.fade.show: strong= success
+                        button(type='button', data-bs-dismiss='alert', aria-label='Close').btn-close

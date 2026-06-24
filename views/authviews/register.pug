@@ -1,0 +1,71 @@
+extends ../layout
+
+block title
+    | Register
+
+block content 
+    .container.text-center
+        .h1.mb-3 Interested in banking with us?
+        form(action='/register', method='post')
+            .text-start.mb-3
+                label.form-label(for='inputCustomerId') Customer Id
+                input#inputCustomerId.form-control(type='text', name='customerId')
+            div.text-start.mb-3 
+                label(
+                    class='form-label',
+                    for='inputPassword'
+                )
+                    | Password
+                input(
+                    class='form-control',
+                    type='password',
+                    id='inputPassword',
+                    name='password'
+                )
+            div.text-start.mb-3
+                label(
+                    class='form-label',
+                    for='inputFullName'
+                )
+                    | Full name
+                input(
+                    class='form-control',
+                    type='text',
+                    id='inputFullName',
+                    name='fullName'
+                )
+            div.text-start.mb-3
+                label(
+                    class='form-label',
+                    for='inputPhonenumber'
+                )
+                    | Phone number
+                input(
+                    class='form-control',
+                    type='tel',
+                    id='inputPhonenumber',
+                    name='phoneNumber'
+                )
+            div.text-start.mb-3
+                label(
+                    class='form-label',
+                    for='inputEmail'
+                )
+                    | Email address
+                input(
+                    class='form-control',
+                    type='email',
+                    id='inputEmail',
+                    name='email'
+                )
+            .col 
+                button(
+                    class='btn btn-primary',
+                    type='submit'
+                )
+                    | Register
+    
+        if error
+            .row.mt-3 
+                div(role='alert').alert.alert-danger.alert-dismissible.fade.show: strong= error
+                    button(type='button', data-bs-dismiss='alert', aria-label='Close').btn-close

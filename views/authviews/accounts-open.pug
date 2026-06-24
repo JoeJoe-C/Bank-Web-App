@@ -1,0 +1,32 @@
+extends ../bank-layout
+
+block title
+    | Open an Account
+
+block pageContent
+    .container-fluid
+        .row.mb-3
+            h2.text-center Account Creation is Easy!
+        .row.mb-3
+            form(
+                action='/dashboard/accounts/create',
+                method='POST'
+            )
+                select.form-select.mb-3(aria-label="Account Type", name="accountType")
+                    option(selected) Select an Account Type 
+                    option(value="Savings") Savings
+                    option(value="Checking") Checking
+                    option(value="Business") Business
+                div.mb-3
+                    button(
+                        type='submit'
+                    ).btn.btn-primary Open Account
+
+        if error 
+            .row.mt-3 
+                div(role='alert').alert.alert-danger.alert-dismissible.fade.show: strong= error
+                    button(type='button', data-bs-dismiss='alert', aria-label='Close').btn-close
+        if success 
+            .row.mt-3
+                div(role='alert').alert.alert-success.alert-dismissible.fade.show: strong= success
+                    button(type='button', data-bs-dismiss='alert', aria-label='Close').btn-close

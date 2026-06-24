@@ -1,0 +1,46 @@
+extends ../bank-layout
+
+block title
+    | View All Accounts
+
+block pageContent
+    .container.text-center
+        .row.mb-3
+            h2 View All Your Accounts
+            
+        .row.mb-3
+            if accounts && accounts.length > 0
+                .table-responsive
+                    table.table
+                        thead
+                            th(scope: 'col') Id
+                            th(scope: 'col') Type
+                            th(scope: 'col') Status
+                            th(scope: 'col') Balance
+                            th(scope: 'col') Created At
+                            th(scope: 'col') View Transactions
+                            for account in accounts
+                                tbody
+                                tr
+                                    th(scope: 'row')= account._id
+                                    td=account.accountType
+                                    td=account.status
+                                    td=account.balance
+                                    td=account.createdAt
+                                    td
+                                        a.btn.btn-primary(href=`/dashboard/transactions/${account._id}`)
+                                            | View Transactions
+            else
+                p.text-center You do not have any accounts
+
+    if err 
+        .container.text-center
+            .row.mt-3 
+                div(role='alert').alert.alert-danger.alert-dismissible.fade.show: strong= err
+                    button(type='button', data-bs-dismiss='alert', aria-label='Close').btn-close
+    if success 
+        .container.text-center
+            .row.mt-3
+                div(role='alert').alert.alert-success.alert-dismissible.fade.show: strong= success
+                    button(type='button', data-bs-dismiss='alert', aria-label='Close').btn-close
+
